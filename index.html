@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>شركة العزام للتجارة | AL AZZAM TRADING</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-192x192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#062B47" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #062B47;
+      --navy-dark: #041d31;
+      --teal: #00A8B5;
+      --teal-light: #e6f7f8;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #0f293d;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #059669;
+      --shadow: 0 10px 25px -5px rgba(6, 43, 71, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Brand SVG Logo */
+    .brand-svg { width: 56px; height: 56px; flex-shrink: 0; }
+    .brand-svg-lg { width: 96px; height: 96px; margin: 0 auto 10px; display: block; }
+
+    /* Login Gateway */
+    #loginGateway {
+      position: fixed; inset: 0; background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 55%, #094563 100%);
+      z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+    }
+    .login-card {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 24px; padding: 28px 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); text-align: center; position: relative;
+    }
+    .login-title { font-size: 1.5rem; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+    .login-sub-en { font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; color: var(--teal); margin-bottom: 4px; }
+    .login-tagline { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; font-weight: 600; }
+
+    .google-box {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: right;
+    }
+    .google-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .google-badge {
+      width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .input-field {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 0.92rem; outline: none; transition: 0.2s; background: #fff;
+    }
+    .input-field:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0, 168, 181, 0.15); }
+
+    .btn-google {
+      width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--navy); color: #fff;
+      font-size: 0.95rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: 0.2s; box-shadow: 0 6px 16px rgba(6, 43, 71, 0.22);
+    }
+    .btn-google:active { transform: scale(0.98); }
+    .btn-guest {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff;
+      color: var(--navy); font-size: 0.88rem; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .saved-accounts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .saved-chip {
+      background: var(--teal-light); color: var(--navy); border: 1px solid #bae6fd; border-radius: 20px;
+      padding: 4px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+
+    .disclaimer-box {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 12px;
+      padding: 10px 12px; font-size: 0.75rem; line-height: 1.55; text-align: right; margin-top: 12px;
+    }
+    .credits-box {
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+      font-size: 0.76rem; color: var(--muted); line-height: 1.7;
+    }
+    .credits-box strong { color: var(--navy); }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy)); color: #fff;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 18px rgba(6, 43, 71, 0.18);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-area { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .brand-text h1 { font-size: 1.12rem; font-weight: 900; line-height: 1.2; }
+    .brand-text span { font-size: 0.72rem; color: var(--teal); font-weight: 700; display: block; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #fff;
+      border-radius: 12px; padding: 8px 12px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; position: relative;
+    }
+    .cart-badge {
+      background: var(--teal); color: #fff; font-size: 0.72rem; font-weight: 900;
+      padding: 1px 7px; border-radius: 99px;
+    }
+
+    /* User Bar */
+    .user-strip {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 8px 16px;
+      font-size: 0.8rem; color: var(--navy);
+    }
+    .user-strip-inner {
+      max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Main Container */
+    main { max-width: 1200px; width: 100%; margin: 0 auto; padding: 16px; flex: 1; }
+
+    /* Search & Categories */
+    .controls-bar {
+      background: #fff; padding: 14px; border-radius: 18px; box-shadow: var(--shadow);
+      margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .search-row { display: flex; gap: 10px; }
+    .search-input {
+      flex: 1; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--border);
+      font-size: 0.95rem; outline: none; background: #f8fafc;
+    }
+    .search-input:focus { border-color: var(--teal); background: #fff; }
+    .cats-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .cats-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 7px 16px; border-radius: 99px; border: 1.5px solid var(--border); background: #fff;
+      color: var(--navy); font-size: 0.84rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: 0.2s;
+    }
+    .cat-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+    }
+    .product-card {
+      background: var(--card); border-radius: 18px; border: 1px solid var(--border);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-2px); }
+    .product-img-wrap {
+      height: 175px; background: #f1f5f9; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .sku-tag {
+      position: absolute; top: 10px; right: 10px; background: rgba(6, 43, 71, 0.85); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+    }
+    .cat-tag {
+      position: absolute; bottom: 10px; left: 10px; background: var(--teal); color: #fff;
+      font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 8px;
+    }
+    .product-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .product-title { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; line-height: 1.35; }
+    .price-box {
+      background: #f8fafc; border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; border: 1px solid #edf2f7;
+    }
+    .price-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin-bottom: 3px; }
+    .price-row:last-child { margin-bottom: 0; }
+    .price-val { font-weight: 900; color: var(--navy); font-size: 0.96rem; }
+    .price-val.carton { color: var(--teal); }
+
+    .add-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-add {
+      padding: 8px 6px; border-radius: 10px; border: none; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: 0.15s;
+    }
+    .btn-add.piece { background: var(--teal-light); color: var(--navy); }
+    .btn-add.carton { background: var(--navy); color: #fff; }
+    .btn-add:active { transform: scale(0.96); }
+
+    .load-more-wrap { text-align: center; margin: 22px 0; }
+    .btn-load-more {
+      background: #fff; border: 2px solid var(--navy); color: var(--navy); padding: 10px 28px;
+      border-radius: 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 29, 49, 0.65); z-index: 500;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff; width: 100%; max-width: 560px; max-height: 90vh; border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      background: var(--navy); color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
+    .close-modal {
+      background: rgba(255,255,255,0.15); border: none; color: #fff; width: 32px; height: 32px;
+      border-radius: 10px; font-size: 1.1rem; cursor: pointer;
+    }
+    .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+
+    /* Cart Items */
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 900; cursor: pointer;
+    }
+    .cart-summary {
+      background: #f8fafc; padding: 14px; border-radius: 14px; border: 1px solid var(--border); margin-top: 10px;
+    }
+    .btn-whatsapp {
+      width: 100%; padding: 13px; border-radius: 14px; border: none; background: #16a34a; color: #fff;
+      font-size: 1rem; font-weight: 900; cursor: pointer; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .admin-tab {
+      flex: 1; padding: 8px; border-radius: 10px; border: none; background: #f1f5f9;
+      font-weight: 800; font-size: 0.82rem; color: var(--navy); cursor: pointer;
+    }
+    .admin-tab.active { background: var(--teal); color: #fff; }
+    .admin-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 0.85rem;
+    }
+    .btn-sm { padding: 5px 10px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-edit { background: #e0f2fe; color: #0369a1; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark); color: #cbd5e1; padding: 24px 16px; margin-top: 32px; font-size: 0.84rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .footer-card { background: rgba(255,255,255,0.05); padding: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); }
+    .footer-card h4 { color: var(--teal); font-size: 0.95rem; margin-bottom: 6px; font-weight: 800; }
+    .footer-disclaimer {
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a; padding: 10px 14px; border-radius: 12px; font-size: 0.78rem; line-height: 1.6;
+    }
+    .dev-credit {
+      text-align: center; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1);
+      color: #fff; font-weight: 700; font-size: 0.85rem;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 99px;
+      font-size: 0.86rem; font-weight: 700; z-index: 99999; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Official Gmail Login Gateway -->
+  <div id="loginGateway">
+    <div class="login-card">
+      <img src="logo.png" alt="شركة العزام للتجارة" class="brand-svg-lg" style="border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(6,43,71,0.18);" />
+
+      <h2 class="login-title">شركة العزام للتجارة</h2>
+      <div class="login-sub-en">AL AZZAM TRADING</div>
+      <p class="login-tagline">مستلزمات ومنتجات نظافة وعناية شخصية</p>
+
+      <div class="google-box">
+        <div class="google-header">
+          <div class="google-badge">
+            <svg width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:0.92rem; color:var(--navy);">تسجيل الدخول الرسمي بحساب Gmail</div>
+            <div style="font-size:0.74rem; color:var(--muted);">أدخل بريدك الإلكتروني للمتابعة وحفظ طلباتك</div>
+          </div>
+        </div>
+
+        <div id="savedAccountsList" class="saved-accounts"></div>
+
+        <div class="input-group">
+          <label>الاسم الكامل / اسم المحل أو الشركة</label>
+          <input type="text" id="loginName" class="input-field" placeholder="مثال: سوبر ماركت الأمل" />
+        </div>
+        <div class="input-group">
+          <label>حساب Gmail الرسمي</label>
+          <input type="email" id="loginEmail" class="input-field" dir="ltr" placeholder="example@gmail.com" />
+        </div>
+        <div class="input-group">
+          <label>رقم الهاتف للتواصل (اختياري)</label>
+          <input type="tel" id="loginPhone" class="input-field" dir="ltr" placeholder="09xxxxxxxx" />
+        </div>
+
+        <button class="btn-google" onclick="handleGmailLogin()">
+          <span>المتابعة باستخدام حساب Gmail</span>
+        </button>
+        <button class="btn-guest" onclick="handleGuestLogin()">تصفح الكتالوج كزائر</button>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>إخلاء مسؤولية:</strong> الأسعار والكميات المعروضة في التطبيق استرشادية بالليرة السورية الجديدة (ل.س) وتخضع للتحديث الدوري حسب حركة السوق، ولا يُعتد بالطلب إلا بعد تأكيده واعتماده رسمياً من قبل الإدارة. تخلي الإدارة والمطور مسؤوليتهما عن أي خطأ مطبعي أو تقني غير مقصود.
+      </div>
+
+      <div class="credits-box">
+        <div><strong>الإدارة:</strong> بلال العزام — <span dir="ltr">0962953970</span></div>
+        <div><strong>تصميم و تطوير المهندس محمد سليم القاق</strong> للتواصل <span dir="ltr">0994782834</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-area" id="logoTrigger" title="شركة العزام للتجارة">
+        <img src="logo.png" alt="شركة العزام للتجارة" class="brand-svg" style="border-radius:50%; object-fit:cover; background:#fff;" />
+        <div class="brand-text">
+          <h1>شركة العزام للتجارة</h1>
+          <span>AL AZZAM TRADING</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openCartModal()">
+          <span>السلة</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- Active User Bar -->
+  <div class="user-strip">
+    <div class="user-strip-inner">
+      <div id="activeUserInfo">مرحباً بك في شركة العزام للتجارة</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span style="font-weight:800; color:var(--teal);">العملة: الليرة السورية الجديدة (ل.س)</span>
+        <button onclick="logoutUser()" style="background:none; border:none; color:var(--danger); font-weight:800; cursor:pointer; font-size:0.78rem;">تغيير الحساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <div class="controls-bar">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن منتج، صنف، أو رمز SKU..." oninput="resetAndRender()" />
+      </div>
+      <div class="cats-scroll" id="categoriesBar"></div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn-load-more" onclick="loadMoreProducts()">عرض المزيد من المنتجات</button>
+    </div>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>سلة المشتريات والطلب المباشر</h3>
+        <button class="close-modal" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsContainer"></div>
+        <div id="cartFooterArea" style="display:none;">
+          <div class="input-group" style="margin-top:10px;">
+            <label>اسم العميل / المحل</label>
+            <input type="text" id="orderCustomerName" class="input-field" placeholder="أدخل الاسم الكامل" />
+          </div>
+          <div class="input-group">
+            <label>العنوان / رقم الهاتف للتسليم</label>
+            <input type="text" id="orderCustomerAddress" class="input-field" placeholder="المدينة / المنطقة / رقم الهاتف" />
+          </div>
+          <div class="cart-summary">
+            <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.05rem; color:var(--navy);">
+              <span>الإجمالي التقديري:</span>
+              <span id="cartTotalDisplay">0 ل.س</span>
+            </div>
+          </div>
+          <button class="btn-whatsapp" onclick="submitOrderWhatsApp()">
+            <span>إرسال الفاتورة عبر واتساب للإدارة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Auth Modal -->
+  <div class="modal-backdrop" id="adminAuthModal">
+    <div class="modal-panel" style="max-width:380px;">
+      <div class="modal-head">
+        <h3>دخول لوحة الإدارة</h3>
+        <button class="close-modal" onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>رمز المرور الإداري</label>
+          <input type="password" id="adminPinInput" class="input-field" dir="ltr" placeholder="••••" />
+        </div>
+        <button class="btn-google" onclick="verifyAdminPin()">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal-panel" style="max-width:680px;">
+      <div class="modal-head">
+        <h3>لوحة إدارة شركة العزام للتجارة</h3>
+        <button class="close-modal" onclick="closeModal('adminPanelModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('products', this)">المنتجات</button>
+          <button class="admin-tab" onclick="switchAdminTab('orders', this)">الطلبات الواردة</button>
+          <button class="admin-tab" onclick="switchAdminTab('settings', this)">الإعدادات</button>
+        </div>
+
+        <!-- Tab: Products -->
+        <div id="adminTabProducts">
+          <div style="background:#f8fafc; padding:12px; border-radius:14px; border:1px solid var(--border); margin-bottom:14px;">
+            <h4 id="formTitle" style="font-size:0.92rem; color:var(--navy); margin-bottom:10px;">إضافة منتج جديد</h4>
+            <input type="hidden" id="editProductId" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="input-group">
+                <label>اسم المنتج</label>
+                <input type="text" id="prodName" class="input-field" placeholder="مثال: سائل جلي 1 لتر" />
+              </div>
+              <div class="input-group">
+                <label>رمز المنتج (SKU)</label>
+                <input type="text" id="prodSku" class="input-field" dir="ltr" placeholder="AZ-101" />
+              </div>
+              <div class="input-group">
+                <label>التصنيف</label>
+                <input type="text" id="prodCat" class="input-field" placeholder="منظفات منزلية" />
+              </div>
+              <div class="input-group">
+                <label>رابط صورة المنتج (اختياري)</label>
+                <input type="url" id="prodImg" class="input-field" dir="ltr" placeholder="https://..." />
+              </div>
+              <div class="input-group">
+                <label>سعر القطعة (ل.س)</label>
+                <input type="number" id="prodPiecePrice" class="input-field" dir="ltr" placeholder="0" />
+              </div>
+              <div class="input-group">
+                <label>سعر الكرتون (ل.س)</label>
+                <input type="number" id="prodCartonPrice" class="input-field" dir="ltr" placeholder="0" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <button class="btn-google" style="padding:10px;" onclick="saveProductAdmin()">حفظ المنتج</button>
+              <button class="btn-guest" style="margin-top:0; width:auto; padding:10px 16px;" onclick="resetProductForm()">مسح</button>
+            </div>
+          </div>
+          <div id="adminProductsList"></div>
+        </div>
+
+        <!-- Tab: Orders -->
+        <div id="adminTabOrders" style="display:none;">
+          <div id="adminOrdersList"></div>
+        </div>
+
+        <!-- Tab: Settings -->
+        <div id="adminTabSettings" style="display:none;">
+          <div class="input-group">
+            <label>تغيير رمز الدخول الإداري</label>
+            <input type="text" id="newAdminPin" class="input-field" dir="ltr" placeholder="أدخل الرمز الجديد" />
+          </div>
+          <button class="btn-google" style="margin-bottom:14px;" onclick="updateAdminPin()">تحديث الرمز</button>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-guest" style="flex:1;" onclick="exportBackupJSON()">تصدير نسخة احتياطية (JSON)</button>
+            <label class="btn-guest" style="flex:1; text-align:center; cursor:pointer;">
+              استيراد نسخة احتياطية
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-card">
+          <h4>شركة العزام للتجارة — AL AZZAM TRADING</h4>
+          <p>متخصصون بتجارة وتوزيع كافة مستلزمات ومنتجات النظافة والعناية الشخصية بالجملة والمفرق.</p>
+        </div>
+        <div class="footer-card">
+          <h4>تواصل مع الإدارة</h4>
+          <p><strong>الإدارة: بلال العزام</strong></p>
+          <p>هاتف وواتساب: <a href="https://wa.me/963962953970" target="_blank" style="color:var(--teal); font-weight:800; text-decoration:none;" dir="ltr">0962953970</a></p>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>ملاحظة إخلاء مسؤولية:</strong> جميع الأسعار المعروضة بالليرة السورية الجديدة (ل.س) هي أسعار استرشادية قابلة للتعديل المستمر دون إشعار مسبق، ويتم تثبيت السعر النهائي عند إصدار الفاتورة الرسمية من إدارة الشركة. تخلي إدارة شركة العزام للتجارة ومطور التطبيق مسؤوليتهما عن أي فروقات سعرية أو أخطاء غير مقصودة في البيانات.
+      </div>
+
+      <div class="dev-credit">
+        تصميم و تطوير المهندس محمد سليم القاق للتواصل <a href="https://wa.me/963994782834" target="_blank" style="color:var(--teal); text-decoration:none;" dir="ltr">0994782834</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    // Silent Background Database Endpoint
+    const DB_BASE = "https://alazzam-40a13-default-rtdb.firebaseio.com";
+    const ADMIN_PHONE_WA = "963962953970";
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", sku: "AZ-101", name: "سائل جلي عالي التركيز 1 لتر", category: "منظفات منزلية", piecePrice: 150, cartonPrice: 1700, image: "" },
+      { id: "p2", sku: "AZ-102", name: "مسحوق غسيل أوتوماتيك 3 كغ", category: "منظفات غسيل", piecePrice: 480, cartonPrice: 1850, image: "" },
+      { id: "p3", sku: "AZ-103", name: "شامبو عناية متكاملة 400 مل", category: "عناية شخصية", piecePrice: 220, cartonPrice: 2500, image: "" },
+      { id: "p4", sku: "AZ-104", name: "صابون سائل لليدين معقم 500 مل", category: "عناية شخصية", piecePrice: 140, cartonPrice: 1600, image: "" },
+      { id: "p5", sku: "AZ-105", name: "ملمع زجاج وأسطح بخاخ 750 مل", category: "منظفات منزلية", piecePrice: 130, cartonPrice: 1480, image: "" },
+      { id: "p6", sku: "AZ-106", name: "معطر أرضيات مركز برائحة اللافندر 2 لتر", category: "معطرات", piecePrice: 210, cartonPrice: 1200, image: "" }
+    ];
+
+    let state = {
+      products: JSON.parse(localStorage.getItem("azzam_products") || "null") || DEFAULT_PRODUCTS,
+      orders: JSON.parse(localStorage.getItem("azzam_orders") || "[]"),
+      cart: JSON.parse(localStorage.getItem("azzam_cart") || "[]"),
+      user: JSON.parse(localStorage.getItem("azzam_current_user") || "null"),
+      savedUsers: JSON.parse(localStorage.getItem("azzam_saved_users") || "[]"),
+      adminPin: localStorage.getItem("azzam_admin_pin") || "1234",
+      selectedCategory: "الكل",
+      visibleLimit: 24
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    function formatSYP(num) {
+      return Number(num || 0).toLocaleString("en-US") + " ل.س";
+    }
+
+    // Silent Cloud Sync Functions
+    async function silentSyncPull() {
+      try {
+        const [prodRes, ordRes, setRes] = await Promise.all([
+          fetch(`${DB_BASE}/products.json`),
+          fetch(`${DB_BASE}/orders.json`),
+          fetch(`${DB_BASE}/settings.json`)
+        ]);
+        if (prodRes.ok) {
+          const pData = await prodRes.json();
+          if (pData) {
+            const list = Array.isArray(pData) ? pData.filter(Boolean) : Object.values(pData);
+            if (list.length > 0) {
+              state.products = list;
+              localStorage.setItem("azzam_products", JSON.stringify(state.products));
+              renderCategories();
+              renderProducts();
+            }
+          } else {
+            silentSyncPush("products", state.products);
+          }
+        }
+        if (ordRes.ok) {
+          const oData = await ordRes.json();
+          if (oData) {
+            state.orders = Array.isArray(oData) ? oData.filter(Boolean) : Object.values(oData);
+            localStorage.setItem("azzam_orders", JSON.stringify(state.orders));
+          }
+        }
+        if (setRes.ok) {
+          const sData = await setRes.json();
+          if (sData && sData.adminPin) {
+            state.adminPin = String(sData.adminPin);
+            localStorage.setItem("azzam_admin_pin", state.adminPin);
+          }
+        }
+      } catch (e) { /* Silent offline fallback */ }
+    }
+
+    async function silentSyncPush(path, payload) {
+      try {
+        await fetch(`${DB_BASE}/${path}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* Silent fallback */ }
+    }
+
+    async function silentSyncPost(path, payload) {
+      try {
+        await fetch(`${DB_BASE}/${path}.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* Silent fallback */ }
+    }
+
+    // Login & User Management
+    function renderSavedAccounts() {
+      const box = document.getElementById("savedAccountsList");
+      box.innerHTML = "";
+      state.savedUsers.forEach(u => {
+        const chip = document.createElement("button");
+        chip.className = "saved-chip";
+        chip.textContent = u.email;
+        chip.onclick = () => {
+          document.getElementById("loginName").value = u.name || "";
+          document.getElementById("loginEmail").value = u.email || "";
+          document.getElementById("loginPhone").value = u.phone || "";
+        };
+        box.appendChild(chip);
+      });
+    }
+
+    function handleGmailLogin() {
+      const name = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("loginPhone").value.trim();
+
+      if (!email || !email.includes("@")) {
+        showToast("يرجى إدخال حساب Gmail صحيح");
+        return;
+      }
+
+      const userObj = {
+        name: name || email.split("@")[0],
+        email: email,
+        phone: phone,
+        loginAt: new Date().toISOString()
+      };
+
+      state.user = userObj;
+      localStorage.setItem("azzam_current_user", JSON.stringify(userObj));
+
+      const exists = state.savedUsers.findIndex(x => x.email === email);
+      if (exists >= 0) state.savedUsers[exists] = userObj;
+      else state.savedUsers.unshift(userObj);
+      localStorage.setItem("azzam_saved_users", JSON.stringify(state.savedUsers.slice(0, 5)));
+
+      silentSyncPost("users", userObj);
+      applyUserSession();
+      showToast("تم تسجيل الدخول بنجاح");
+    }
+
+    function handleGuestLogin() {
+      state.user = { name: "زائر", email: "تصفح عام", phone: "", isGuest: true };
+      localStorage.setItem("azzam_current_user", JSON.stringify(state.user));
+      applyUserSession();
+    }
+
+    function applyUserSession() {
+      if (state.user) {
+        document.getElementById("loginGateway").style.display = "none";
+        document.getElementById("activeUserInfo").innerHTML =
+          `أهلاً بك: <strong>${state.user.name}</strong> ${!state.user.isGuest ? `(<span dir="ltr">${state.user.email}</span>)` : ""}`;
+        if (!state.user.isGuest) {
+          document.getElementById("orderCustomerName").value = state.user.name || "";
+          document.getElementById("orderCustomerAddress").value = state.user.phone || "";
+        }
+      } else {
+        document.getElementById("loginGateway").style.display = "flex";
+        renderSavedAccounts();
+      }
+    }
+
+    function logoutUser() {
+      state.user = null;
+      localStorage.removeItem("azzam_current_user");
+      applyUserSession();
+    }
+
+    // Categories & Catalog Rendering
+    function renderCategories() {
+      const cats = ["الكل", ...new Set(state.products.map(p => p.category).filter(Boolean))];
+      const bar = document.getElementById("categoriesBar");
+      bar.innerHTML = cats.map(c => `
+        <button class="cat-pill ${state.selectedCategory === c ? "active" : ""}" onclick="selectCategory('${c.replace(/'/g, "\'")}')">${c}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      state.visibleLimit = 24;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetAndRender() {
+      state.visibleLimit = 24;
+      renderProducts();
+    }
+
+    function loadMoreProducts() {
+      state.visibleLimit += 24;
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return state.products.filter(p => {
+        const matchCat = state.selectedCategory === "الكل" || p.category === state.selectedCategory;
+        const matchQ = !q ||
+          (p.name && p.name.toLowerCase().includes(q)) ||
+          (p.sku && p.sku.toLowerCase().includes(q)) ||
+          (p.category && p.category.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderProducts() {
+      const filtered = getFilteredProducts();
+      const slice = filtered.slice(0, state.visibleLimit);
+      const grid = document.getElementById("productsGrid");
+
+      if (slice.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); font-weight:700;">لا توجد منتجات مطابقة للبحث حالياً</div>`;
+        document.getElementById("loadMoreWrap").style.display = "none";
+        return;
+      }
+
+      grid.innerHTML = slice.map(p => {
+        const fallbackImg = `<svg width="64" height="64" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="50" fill="#e2e8f0"/><path d="M35 80L56 38H66L85 80H72L61 55L50 80H35Z" fill="#062B47"/></svg>`;
+        const imgHtml = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML='${fallbackImg.replace(/"/g, "&quot;")}'" />` : fallbackImg;
+        return `
+          <div class="product-card">
+            <div class="product-img-wrap">
+              ${imgHtml}
+              ${p.sku ? `<span class="sku-tag">${p.sku}</span>` : ""}
+              ${p.category ? `<span class="cat-tag">${p.category}</span>` : ""}
+            </div>
+            <div class="product-body">
+              <div class="product-title">${p.name}</div>
+              <div class="price-box">
+                <div class="price-row">
+                  <span>سعر القطعة:</span>
+                  <span class="price-val">${formatSYP(p.piecePrice)}</span>
+                </div>
+                <div class="price-row">
+                  <span>سعر الكرتون:</span>
+                  <span class="price-val carton">${formatSYP(p.cartonPrice)}</span>
+                </div>
+              </div>
+              <div class="add-actions">
+                <button class="btn-add piece" onclick="addToCart('${p.id}', 'piece')">+ قطعة</button>
+                <button class="btn-add carton" onclick="addToCart('${p.id}', 'carton')">+ كرتون</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("loadMoreWrap").style.display = filtered.length > state.visibleLimit ? "block" : "none";
+    }
+
+    // Cart Management
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCountBadge").textContent = totalItems;
+    }
+
+    function addToCart(productId, unit) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const price = unit === "carton" ? Number(prod.cartonPrice) : Number(prod.piecePrice);
+      const existing = state.cart.find(c => c.productId === productId && c.unit === unit);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          productId: prod.id,
+          sku: prod.sku || "",
+          name: prod.name,
+          unit: unit,
+          unitLabel: unit === "carton" ? "كرتون" : "قطعة",
+          price: price,
+          qty: 1
+        });
+      }
+      localStorage.setItem("azzam_cart", JSON.stringify(state.cart));
+      updateCartBadge();
+      showToast(`تمت إضافة (${prod.name}) إلى السلة`);
+    }
+
+    function changeCartQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      localStorage.setItem("azzam_cart", JSON.stringify(state.cart));
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function renderCartModal() {
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooterArea");
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--muted); font-weight:700;">السلة فارغة حالياً</div>`;
+        footer.style.display = "none";
+        return;
+      }
+
+      footer.style.display = "block";
+      let total = 0;
+      container.innerHTML = state.cart.map((item, idx) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:800; color:var(--navy); font-size:0.9rem;">${item.name}</div>
+              <div style="font-size:0.78rem; color:var(--muted);">${item.unitLabel} × ${formatSYP(item.price)} = <strong>${formatSYP(sub)}</strong></div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+              <span style="font-weight:800; min-width:20px; text-align:center;">${item.qty}</span>
+              <button class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalDisplay").textContent = formatSYP(total);
+    }
+
+    function submitOrderWhatsApp() {
+      if (state.cart.length === 0) return;
+      const custName = document.getElementById("orderCustomerName").value.trim() || (state.user ? state.user.name : "عميل");
+      const custAddr = document.getElementById("orderCustomerAddress").value.trim() || "غير محدد";
+      const orderNum = "AZ-" + Math.floor(100000 + Math.random() * 900000);
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      const orderRecord = {
+        orderId: orderNum,
+        customerName: custName,
+        customerEmail: state.user ? state.user.email : "",
+        customerAddress: custAddr,
+        items: state.cart,
+        totalSYP: total,
+        createdAt: new Date().toLocaleString("ar-SY")
+      };
+
+      state.orders.unshift(orderRecord);
+      localStorage.setItem("azzam_orders", JSON.stringify(state.orders));
+      silentSyncPush("orders", state.orders);
+
+      let msg = `*طلب جديد — شركة العزام للتجارة*%0A`;
+      msg += `رقم الفاتورة: *${orderNum}*%0A`;
+      msg += `العميل: *${custName}*%0A`;
+      msg += `العنوان/الهاتف: ${custAddr}%0A`;
+      msg += `------------------------%0A`;
+      state.cart.forEach((item, i) => {
+        msg += `${i + 1}. ${item.name} (${item.unitLabel}) × ${item.qty} = ${formatSYP(item.price * item.qty)}%0A`;
+      });
+      msg += `------------------------%0A`;
+      msg += `*الإجمالي التقديري: ${formatSYP(total)}*%0A`;
+      msg += `_تخضع الأسعار للتأكيد النهائي من الإدارة_`;
+
+      state.cart = [];
+      localStorage.setItem("azzam_cart", "[]");
+      updateCartBadge();
+      closeModal("cartModal");
+      showToast("تم تسجيل الطلب وتحويلك إلى واتساب الإدارة");
+      window.open(`https://wa.me/${ADMIN_PHONE_WA}?text=${msg}`, "_blank");
+    }
+
+    // Admin Access & Panel
+    let logoTapCount = 0;
+    document.getElementById("logoTrigger").addEventListener("click", () => {
+      logoTapCount++;
+      clearTimeout(window._logoTapTimer);
+      window._logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminAuth();
+      }
+    });
+
+    function openAdminAuth() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminAuthModal").classList.add("open");
+    }
+
+    function verifyAdminPin() {
+      const entered = document.getElementById("adminPinInput").value.trim();
+      if (entered === state.adminPin) {
+        closeModal("adminAuthModal");
+        renderAdminProducts();
+        renderAdminOrders();
+        document.getElementById("adminPanelModal").classList.add("open");
+      } else {
+        showToast("رمز المرور غير صحيح");
+      }
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("adminTabProducts").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("adminTabOrders").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("adminTabSettings").style.display = tab === "settings" ? "block" : "none";
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductsList");
+      list.innerHTML = state.products.map(p => `
+        <div class="admin-row">
+          <div>
+            <div style="font-weight:800; color:var(--navy);">${p.name} <span style="color:var(--muted); font-size:0.75rem;">(${p.sku || "-"})</span></div>
+            <div style="font-size:0.76rem; color:var(--muted);">قطعة: ${formatSYP(p.piecePrice)} | كرتون: ${formatSYP(p.cartonPrice)}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-sm btn-edit" onclick="editProductAdmin('${p.id}')">تعديل</button>
+            <button class="btn-sm btn-del" onclick="deleteProductAdmin('${p.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editProductAdmin(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("formTitle").textContent = "تعديل بيانات المنتج";
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodSku").value = p.sku || "";
+      document.getElementById("prodCat").value = p.category || "";
+      document.getElementById("prodImg").value = p.image || "";
+      document.getElementById("prodPiecePrice").value = p.piecePrice;
+      document.getElementById("prodCartonPrice").value = p.cartonPrice;
+    }
+
+    function resetProductForm() {
+      document.getElementById("formTitle").textContent = "إضافة منتج جديد";
+      document.getElementById("editProductId").value = "";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodSku").value = "";
+      document.getElementById("prodCat").value = "";
+      document.getElementById("prodImg").value = "";
+      document.getElementById("prodPiecePrice").value = "";
+      document.getElementById("prodCartonPrice").value = "";
+    }
+
+    function saveProductAdmin() {
+      const id = document.getElementById("editProductId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const sku = document.getElementById("prodSku").value.trim();
+      const category = document.getElementById("prodCat").value.trim() || "عام";
+      const image = document.getElementById("prodImg").value.trim();
+      const piecePrice = Number(document.getElementById("prodPiecePrice").value) || 0;
+      const cartonPrice = Number(document.getElementById("prodCartonPrice").value) || 0;
+
+      if (!name) {
+        showToast("يرجى إدخال اسم المنتج");
+        return;
+      }
+
+      if (id) {
+        const idx = state.products.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          state.products[idx] = { id, sku, name, category, piecePrice, cartonPrice, image };
+        }
+      } else {
+        state.products.unshift({
+          id: "p_" + Date.now(),
+          sku, name, category, piecePrice, cartonPrice, image
+        });
+      }
+
+      localStorage.setItem("azzam_products", JSON.stringify(state.products));
+      silentSyncPush("products", state.products);
+      resetProductForm();
+      renderAdminProducts();
+      renderCategories();
+      renderProducts();
+      showToast("تم حفظ المنتج ومزامنته بنجاح");
+    }
+
+    function deleteProductAdmin(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      localStorage.setItem("azzam_products", JSON.stringify(state.products));
+      silentSyncPush("products", state.products);
+      renderAdminProducts();
+      renderCategories();
+      renderProducts();
+      showToast("تم حذف المنتج");
+    }
+
+    function renderAdminOrders() {
+      const box = document.getElementById("adminOrdersList");
+      if (!state.orders || state.orders.length === 0) {
+        box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--muted);">لا توجد طلبات مسجلة بعد</div>`;
+        return;
+      }
+      box.innerHTML = state.orders.map(o => `
+        <div class="admin-row" style="flex-direction:column; align-items:flex-start;">
+          <div style="width:100%; display:flex; justify-content:space-between; font-weight:800; color:var(--navy);">
+            <span>${o.orderId} — ${o.customerName}</span>
+            <span style="color:var(--teal);">${formatSYP(o.totalSYP)}</span>
+          </div>
+          <div style="font-size:0.75rem; color:var(--muted);">${o.customerAddress} | ${o.createdAt}</div>
+          <div style="font-size:0.78rem; margin-top:4px;">
+            ${(o.items || []).map(i => `${i.name} (${i.unitLabel} × ${i.qty})`).join(" • ")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateAdminPin() {
+      const newPin = document.getElementById("newAdminPin").value.trim();
+      if (newPin.length < 4) {
+        showToast("يجب أن يتكون الرمز من 4 أرقام على الأقل");
+        return;
+      }
+      state.adminPin = newPin;
+      localStorage.setItem("azzam_admin_pin", newPin);
+      silentSyncPush("settings", { adminPin: newPin });
+      document.getElementById("newAdminPin").value = "";
+      showToast("تم تحديث رمز الإدارة بنجاح");
+    }
+
+    function exportBackupJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+        products: state.products,
+        orders: state.orders
+      }, null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = "al_azzam_backup.json";
+      a.click();
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.products)) {
+            state.products = parsed.products;
+            localStorage.setItem("azzam_products", JSON.stringify(state.products));
+            silentSyncPush("products", state.products);
+          }
+          if (Array.isArray(parsed.orders)) {
+            state.orders = parsed.orders;
+            localStorage.setItem("azzam_orders", JSON.stringify(state.orders));
+            silentSyncPush("orders", state.orders);
+          }
+          renderAdminProducts();
+          renderAdminOrders();
+          renderCategories();
+          renderProducts();
+          showToast("تم استيراد البيانات بنجاح");
+        } catch (err) {
+          showToast("ملف غير صالح");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Initialize App
+    applyUserSession();
+    renderCategories();
+    renderProducts();
+    updateCartBadge();
+    silentSyncPull();
+    setInterval(silentSyncPull, 12000);
+  </script>
+</body>
+</html>
